@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="一个可直接部署到 Pages 的在线高精度时钟与秒表，支持当前时间、可视化时钟和微秒显示。"
+    />
+    <title>微秒在线时钟与秒表</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <section class="hero">
+        <p class="eyebrow">Online Clock & Stopwatch</p>
+        <h1 id="app-title">微秒在线时钟与秒表</h1>
+        <p class="subtitle">
+          支持手机和电脑多端显示，展示当前本地时间、可视化时钟和高精度秒表，适合直接部署到 Pages。
+        </p>
+      </section>
+
+      <div class="mode-switch" role="tablist" aria-label="选择显示模式">
+        <button
+          id="clockModeBtn"
+          class="mode-button active"
+          type="button"
+          role="tab"
+          aria-controls="clockPanel"
+          aria-selected="true"
+        >
+          时钟
+        </button>
+        <button
+          id="stopwatchModeBtn"
+          class="mode-button"
+          type="button"
+          role="tab"
+          aria-controls="stopwatchPanel"
+          aria-selected="false"
+        >
+          秒表
+        </button>
+      </div>
+
+      <div class="dashboard">
+        <section id="clockPanel" class="time-card mode-panel" aria-labelledby="time-title" role="tabpanel">
+          <div class="section-header">
+            <h2 id="time-title">当前时间</h2>
+            <span class="precision-note">显示精度：1 μs</span>
+          </div>
+
+          <output id="currentTimeDisplay" class="current-time-display" aria-live="off">--:--:--.------</output>
+          <p id="currentDateDisplay" class="current-date">正在同步本地时间…</p>
+
+          <div class="clock-shell">
+            <div id="analogClock" class="analog-clock" aria-label="当前时间可视化时钟" role="img">
+              <span class="clock-number top">12</span>
+              <span class="clock-number right">3</span>
+              <span class="clock-number bottom">6</span>
+              <span class="clock-number left">9</span>
+              <span class="clock-hand hour-hand"></span>
+              <span class="clock-hand minute-hand"></span>
+              <span class="clock-hand second-hand"></span>
+              <span class="clock-hand subsecond-hand"></span>
+              <span class="clock-center"></span>
+            </div>
+          </div>
+
+          <div class="time-meta">
+            <span id="timezoneDisplay">本地时区</span>
+            <span>浏览器高精度时钟估算</span>
+          </div>
+        </section>
+
+        <section id="stopwatchPanel" class="watch-card mode-panel" aria-label="秒表控制台" role="tabpanel" hidden>
+          <div class="status-row">
+            <span id="statusBadge" class="status-badge">待开始</span>
+            <span class="precision-note">秒表精度：1 μs</span>
+          </div>
+
+          <output id="display" class="display" aria-live="polite">00:00:00.000000</output>
+
+          <div class="controls" aria-label="秒表操作">
+            <button id="startStopBtn" class="button primary" type="button">开始</button>
+            <button id="lapBtn" class="button" type="button" disabled>计次</button>
+            <button id="resetBtn" class="button ghost" type="button">重置</button>
+          </div>
+
+          <div class="hints" aria-label="快捷键提示">
+            <kbd>Space</kbd><span>开始/暂停</span>
+            <kbd>L</kbd><span>计次</span>
+            <kbd>R</kbd><span>重置</span>
+          </div>
+        </section>
+      </div>
+
+      <section id="lapsPanel" class="laps-card" aria-labelledby="laps-title" hidden>
+        <div class="section-header">
+          <h2 id="laps-title">计次记录</h2>
+          <button id="copyBtn" class="text-button" type="button" disabled>复制记录</button>
+        </div>
+        <ol id="lapsList" class="laps-list" aria-live="polite"></ol>
+        <p id="emptyLaps" class="empty-state">还没有计次记录。点击“计次”或按 <kbd>L</kbd> 记录当前时间。</p>
+      </section>
+
+      <section class="note-card" aria-label="精度说明">
+        <h2>关于微秒精度</h2>
+        <p>
+          秒表使用 <code>performance.now()</code> 作为高精度、单调递增的时间源；当前时间使用浏览器时间原点与高精度计时器组合估算。
+          页面会格式化到微秒位，但真实可测精度会受到浏览器隐私策略、系统时钟和屏幕刷新率影响；多数浏览器无法保证物理意义上的 1 微秒准确度。
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
